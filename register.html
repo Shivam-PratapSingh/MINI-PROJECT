@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register - Smart Harvest AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+   
+</head>
+<body>
+  <header class="header">
+    <div class="container nav-wrapper">
+      <div class="logo">
+        <div class="logo-icon">🌱</div>
+        <span class="logo-text">Smart Harvest AI</span>
+      </div>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-outline">Home</a>
+        <a href="login.html" class="btn btn-primary">Login</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-page">
+    <div class="auth-container">
+      <h2>Create Account</h2>
+      <p class="auth-subtitle">Join thousands of farmers using AI to optimize yields</p>
+      
+      <form id="registerForm" class="auth-form">
+        <div class="form-group">
+          <label for="registerName">Full Name</label>
+          <div class="input-wrapper">
+            <input type="text" id="registerName" class="form-input" placeholder="eg. Shivam Pratap Singh" required />
+            <span class="input-icon">👤</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="registerEmail">Email Address</label>
+          <div class="input-wrapper">
+            <input type="email" id="registerEmail" class="form-input" placeholder="name@example.com" required />
+            <span class="input-icon">📧</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="registerPhone">Phone Number</label>
+          <div class="input-wrapper">
+            <input type="tel" id="registerPhone" class="form-input" placeholder="+91 98765 43210" required />
+            <span class="input-icon">📱</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="registerAddress">Address</label>
+          <div class="input-wrapper">
+            <textarea id="registerAddress" class="form-input" placeholder="Enter your address" required></textarea>
+            <span class="input-icon" style="top: 1.25rem; transform: none;">📍</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="registerRole">Role</label>
+          <div class="input-wrapper">
+            <select id="registerRole" class="form-select" required>
+              <option value="">Select your role</option>
+              <option value="farmer">Farmer</option>
+              <option value="researcher">Researcher</option>
+              <option value="agronomist">Agronomist</option>
+              <option value="student">Student</option>
+              <option value="other">Other</option>
+            </select>
+            <span class="input-icon">💼</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="registerPassword">Password</label>
+          <div class="input-wrapper">
+            <input 
+              type="password" 
+              id="registerPassword" 
+              class="form-input" 
+              placeholder="Create a strong password" 
+              required 
+              oninput="checkPasswordStrength()"
+            />
+            <span class="input-icon">🔒</span>
+            <button type="button" class="password-toggle" onclick="togglePassword('registerPassword', this)">👁️</button>
+          </div>
+          <div class="password-strength">
+            <div class="strength-bar" id="strength1"></div>
+            <div class="strength-bar" id="strength2"></div>
+            <div class="strength-bar" id="strength3"></div>
+            <div class="strength-bar" id="strength4"></div>
+          </div>
+          <div class="strength-text" id="strengthText"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="registerConfirm">Confirm Password</label>
+          <div class="input-wrapper">
+            <input type="password" id="registerConfirm" class="form-input" placeholder="Re-enter your password" required />
+            <span class="input-icon">🔒</span>
+            <button type="button" class="password-toggle" onclick="togglePassword('registerConfirm', this)">👁️</button>
+          </div>
+        </div>
+
+        <div class="checkbox-group">
+          <input type="checkbox" id="registerTerms" required />
+          <label for="registerTerms">I agree to the <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a></label>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+      </form>
+
+      <div class="divider">
+        <div class="divider-line"></div>
+        <span class="divider-text">or sign up with</span>
+        <div class="divider-line"></div>
+      </div>
+
+      <div class="social-login">
+        <button class="social-btn" onclick="alert('Google signup coming soon!')">
+          <span class="social-icon">🔍</span>
+          <span>Google</span>
+        </button>
+        <button class="social-btn" onclick="alert('Microsoft signup coming soon!')">
+          <span class="social-icon">🪟</span>
+          <span>Microsoft</span>
+        </button>
+      </div>
+
+      <p class="switch-text">Already have an account? <a href="login.html">Sign in</a></p>
+    </div>
+  </main>
+
+  <script>
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '🙈';
+      } else {
+        input.type = 'password';
+        btn.textContent = '👁️';
+      }
+    }
+
+    function checkPasswordStrength() {
+      const password = document.getElementById('registerPassword').value;
+      const bars = [
+        document.getElementById('strength1'),
+        document.getElementById('strength2'),
+        document.getElementById('strength3'),
+        document.getElementById('strength4')
+      ];
+      const strengthText = document.getElementById('strengthText');
+
+      bars.forEach(bar => {
+        bar.classList.remove('active', 'weak', 'medium', 'strong');
+      });
+
+      if (password.length === 0) {
+        strengthText.textContent = '';
+        return;
+      }
+
+      let strength = 0;
+      if (password.length >= 8) strength++;
+      if (/[a-z]/.test(password) && /[A-Z]/.test(password)) strength++;
+      if (/\d/.test(password)) strength++;
+      if (/[^a-zA-Z0-9]/.test(password)) strength++;
+
+      const strengthTypes = ['weak', 'medium', 'medium', 'strong'];
+      const strengthLabels = ['Weak password', 'Fair password', 'Good password', 'Strong password'];
+
+      for (let i = 0; i < strength; i++) {
+        bars[i].classList.add('active', strengthTypes[strength - 1]);
+      }
+
+      strengthText.textContent = strength > 0 ? strengthLabels[strength - 1] : '';
+    }
+
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('registerName').value;
+      const email = document.getElementById('registerEmail').value;
+      const phone = document.getElementById('registerPhone').value;
+      const address = document.getElementById('registerAddress').value;
+      const role = document.getElementById('registerRole').value;
+      const password = document.getElementById('registerPassword').value;
+      const confirm = document.getElementById('registerConfirm').value;
+      const terms = document.getElementById('registerTerms').checked;
+
+      if (!name || !email || !phone || !address || !role || !password || !confirm) {
+        alert('Please fill in all fields');
+        return;
+      }
+
+      if (password !== confirm) {
+        alert('Passwords do not match');
+        return;
+      }
+
+      if (password.length < 8) {
+        alert('Password must be at least 8 characters long');
+        return;
+      }
+
+      if (!terms) {
+        alert('Please accept the Terms & Conditions');
+        return;
+      }
+
+      alert('Registration successful – redirecting...');
+      setTimeout(() => {
+        window.location.href = 'index.html#dashboard';
+      }, 900);
+    });
+  </script>
+</body>
+</html>

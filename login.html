@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login - Smart Harvest AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container nav-wrapper">
+      <div class="logo">
+        <div class="logo-icon">🌱</div>
+        <span class="logo-text">Smart Harvest AI</span>
+      </div>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-outline">Home</a>
+        <a href="register.html" class="btn btn-primary">Register</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-page">
+    <div class="auth-container">
+      <h2>Welcome Back</h2>
+      <p class="auth-subtitle">Sign in to continue to your dashboard</p>
+      
+      <form id="loginForm" class="auth-form">
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <div class="input-wrapper">
+            <input type="email" id="loginEmail" class="form-input" placeholder="name@example.com" required />
+            <span class="input-icon">📧</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <div class="input-wrapper">
+            <input type="password" id="loginPassword" class="form-input" placeholder="Enter your password" required />
+            <span class="input-icon">🔒</span>
+            <button type="button" class="password-toggle" onclick="togglePassword()">👁️</button>
+          </div>
+        </div>
+
+        <div class="checkbox-group">
+          <input type="checkbox" id="rememberMe" />
+          <label for="rememberMe">Remember me for 30 days</label>
+        </div>
+
+        <a href="#" class="forgot-link">Forgot Password?</a>
+
+        <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+      </form>
+
+      <div class="divider">
+        <div class="divider-line"></div>
+        <span class="divider-text">or continue with</span>
+        <div class="divider-line"></div>
+      </div>
+
+      <div class="social-login">
+        <button class="social-btn" onclick="alert('Google login coming soon!')">
+          <span class="social-icon">🔍</span>
+          <span>Google</span>
+        </button>
+        <button class="social-btn" onclick="alert('Microsoft login coming soon!')">
+          <span class="social-icon">🪟</span>
+          <span>Microsoft</span>
+        </button>
+      </div>
+
+      <p class="switch-text">Don't have an account? <a href="register.html">Sign up for free</a></p>
+    </div>
+  </main>
+
+  <script>
+    function togglePassword() {
+      const input = document.getElementById('loginPassword');
+      const btn = event.currentTarget;
+      if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '🙈';
+      } else {
+        input.type = 'password';
+        btn.textContent = '👁️';
+      }
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value;
+      const pass = document.getElementById('loginPassword').value;
+      
+      if (!email || !pass) {
+        alert('Please fill all login fields.');
+        return;
+      }
+
+      alert('Login successful – redirecting...');
+      setTimeout(() => {
+        window.location.href = 'index.html#dashboard';
+      }, 900);
+    });
+  </script>
+</body>
+</html>
